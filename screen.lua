@@ -385,6 +385,15 @@ function FutoshikiScreen:_updateUndoButton()
     self.undo_button:enableDisable(self.board:canUndo())
 end
 
+-- Records (game-common's puzzle_stats.lua): nil until the player solves the
+-- puzzle. No clock: counts only. isSolved() reads the solution while it
+-- is shown, so a shown solution is no solve (and makes the puzzle assisted).
+function FutoshikiScreen:solveRecord()
+    local b = self.board
+    if b:isShowingSolution() or not b:isSolved() then return nil end
+    return { size = T("%1×%1", b.n), level = b.difficulty }
+end
+
 -- A shown solution can be hidden again, so it does not end the round.
 function FutoshikiScreen:isRoundOver()
     return self.board:isSolved() and not self.board:isShowingSolution()
